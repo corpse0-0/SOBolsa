@@ -8,9 +8,9 @@
 typedef enum { COMPRA, VENDA } TipoDeOrdem; //Idicara se a ordem é uma compra ou uma venda
 typedef enum { PENDENTE, EXECUTADA, REJEITADA, ABORTADA } EstadoDaOrdem; //Indicara o estado em que uma ordem se encontra
 
-#define NUM_TRADERS //numero de traders
-#define NUM_ACOES //nuemero de acoes no mercado
-#define MAX_ORDEMS //numero maximo de ordens, para fazer os arrays do orderbook
+#define NUM_TRADERS 10 //numero de traders
+#define NUM_ACOES 4 //nuemero de acoes no mercado
+#define MAX_ORDEMS 20 //numero maximo de ordens, para fazer os arrays do orderbook
 
 typedef struct {
     int id; //id da ordem em si
