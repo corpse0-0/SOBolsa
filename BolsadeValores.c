@@ -1,11 +1,12 @@
 /*Trabalho realizado por
 Beatriz Lopes 132384
-Matilode Moreira 132*57 */
+Matilode Moreira 132357 */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
 #include <libgen.h>
+#include "types.h"
 
 int main();
 /*
