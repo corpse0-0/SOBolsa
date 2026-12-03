@@ -1,0 +1,52 @@
+#define TYPES_H
+
+/*Tipos de coisas que deverao ser partilhadas por todos neste programa.*/
+
+#include <pthread.h>
+
+typedef enum { COMPRA, VENDA } TipoDeOrdem; //Idicara se a ordem é uma compra ou uma venda
+typedef enum { PENDENTE, EXECUTADA, REJEITADA, ABORTADA } EstadoDaOrdem; //Indicara o estado em que uma ordem se encontra
+
+#define NUM_TRADERS //numero de traders
+#define NUM_ACOES //nuemero de acoes no mercado
+#define MAX_ORDEMS //numero maximo de ordens, para fazer os arrays do orderbook
+
+typedef struct {
+    int id; //id da ordem em si
+    int traderId; //id do trader que vende ou compra acao
+    TipoDeOrdem tipo; // tipo de ordem, compra ou venda
+    int acaoId; //id da acao involvida na ordem
+    int quantidade; //quantidade a ser vendida ou comprada
+    double preco; //preço de oferta ou preço minimo aceite
+    EstadoDaOrdem estado; //estado de completion da ordem
+} Ordem;
+
+typedef struct {
+    int id; //id da conta
+    double saldoLivre; //saldo da conta que pode ser usado
+    double saldoReservado; //saldo da conta que esta reservado por uma ordem
+    int carteira[]; //acoes da conta livres
+    int carteiraReservada[]; //acoes da conta reservadas por uma ordem
+    pthread_mutex_t lock;
+} Conta;
+
+typedef struct{
+    Ordem ordems[MAX_ORDEMS]; //ordens pendentes, compras ou vendas
+    int n; //quantidade de ordens no RegistoDeOrdems
+} RegistoDeOrdems;
+
+typedef struct {
+    int id;
+    OrderBook compras;
+    OrderBook vendas;
+    pthread_mutex_t lock;  
+} Acao;
+
+
+/*O mercado so tem as contas que estao no mercado e os stocks que estao no mercado*/
+typedef struct {
+    Conta contas[NUM_TRADERS];
+    Acao acao[NUM_ACOES];
+} Mercado;
+
+#endif
