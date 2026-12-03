@@ -1,3 +1,4 @@
+#ifndef TYPES_H
 #define TYPES_H
 
 /*Tipos de coisas que deverao ser partilhadas por todos neste programa.*/
@@ -25,8 +26,8 @@ typedef struct {
     int id; //id da conta
     double saldoLivre; //saldo da conta que pode ser usado
     double saldoReservado; //saldo da conta que esta reservado por uma ordem
-    int carteira[]; //acoes da conta livres
-    int carteiraReservada[]; //acoes da conta reservadas por uma ordem
+    int carteira[NUM_ACOES]; //acoes da conta livres
+    int carteiraReservada[NUM_ACOES]; //acoes da conta reservadas por uma ordem
     pthread_mutex_t lock;
 } Conta;
 
@@ -37,8 +38,8 @@ typedef struct{
 
 typedef struct {
     int id;
-    OrderBook compras;
-    OrderBook vendas;
+    RegistoDeOrdems compras;
+    RegistoDeOrdems vendas;
     pthread_mutex_t lock;  
 } Acao;
 
