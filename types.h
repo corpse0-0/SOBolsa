@@ -11,6 +11,7 @@ typedef enum { PENDENTE, EXECUTADA, REJEITADA, ABORTADA } EstadoDaOrdem; //Indic
 #define NUM_TRADERS 10 //numero de traders
 #define NUM_ACOES 4 //nuemero de acoes no mercado
 #define MAX_ORDEMS 20 //numero maximo de ordens, para fazer os arrays do orderbook
+#define NUM_CORRETORA 3 //numero de corretoras no mercado
 
 typedef struct {
     int id; //id da ordem em si
@@ -24,6 +25,7 @@ typedef struct {
 
 typedef struct {
     int id; //id da conta
+    int id_corretora;
     double saldoLivre; //saldo da conta que pode ser usado
     double saldoReservado; //saldo da conta que esta reservado por uma ordem
     int carteira[NUM_ACOES]; //acoes da conta livres
