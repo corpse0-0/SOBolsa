@@ -1,0 +1,46 @@
+[2026-12-05 18:11:53] : Um de tres frases teste
+[2026-12-05 18:11:53] : dois de tres frases teste
+[2026-12-05 18:11:53] : tres de tres frases teste
+[2026-12-05 18:11:53] : sou a thread 0
+[2026-12-05 18:11:53] : sou a thread 1
+[2026-12-05 18:11:53] : sou a thread 2
+[2026-12-05 18:11:53] : sou a thread 3
+[2026-12-05 18:11:53] : sou a thread 4
+[2026-12-05 18:11:53] : sou a thread 5
+[2026-12-05 18:11:53] : sou a thread 6
+[2026-12-05 18:11:53] : sou a thread 7
+[2026-12-05 18:11:53] : sou a thread 8
+[2026-12-05 18:11:53] : sou a thread 9
+[2026-12-05 18:11:53] : sou a thread 10
+[2026-12-05 18:11:53] : sou a thread 11
+[2026-12-05 18:11:53] : sou a thread 12
+[2026-12-05 18:11:53] : sou a thread 13
+[2026-12-05 18:11:53] : sou a thread 14
+[2026-12-05 18:11:53] : sou a thread 15
+[2026-12-05 18:11:53] : sou a thread 16
+[2026-12-05 18:11:53] : sou a thread 17
+[2026-12-05 18:11:53] : sou a thread 18
+[2026-12-05 18:11:53] : sou a thread 19
+[2026-12-05 18:12:23] : Um de tres frases teste
+[2026-12-05 18:12:23] : dois de tres frases teste
+[2026-12-05 18:12:23] : tres de tres frases teste
+[2026-12-05 18:12:23] : sou a thread 0
+[2026-12-05 18:12:23] : sou a thread 1
+[2026-12-05 18:12:23] : sou a thread 2
+[2026-12-05 18:12:23] : sou a thread 3
+[2026-12-05 18:12:23] : sou a thread 4
+[2026-12-05 18:12:23] : sou a thread 5
+[2026-12-05 18:12:23] : sou a thread 6
+[2026-12-05 18:12:23] : sou a thread 7
+[2026-12-05 18:12:23] : sou a thread 8
+[2026-12-05 18:12:23] : sou a thread 9
+[2026-12-05 18:12:23] : sou a thread 10
+[2026-12-05 18:12:23] : sou a thread 11
+[2026-12-05 18:12:23] : sou a thread 12
+[2026-12-05 18:12:23] : sou a thread 15
+[2026-12-05 18:12:23] : sou a thread 13
+[2026-12-05 18:12:23] : sou a thread 16
+[2026-12-05 18:12:23] : sou a thread 14
+[2026-12-05 18:12:23] : sou a thread 17
+[2026-12-05 18:12:23] : sou a thread 18
+[2026-12-05 18:12:23] : sou a thread 19

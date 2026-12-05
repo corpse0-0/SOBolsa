@@ -5,10 +5,42 @@ Matilode Moreira 132357 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
-#include <libgen.h>
 #include "types.h"
+#include "logger.h"
 
-int main();
+#define NUM_THREADS_TEST 20
+
+void *worker_func(void *arg){
+    int id =* ((int *)arg);
+    char msg[64];
+    snprintf(msg, sizeof(msg), "sou a thread %d", id);
+    writeLog(msg);
+    return NULL;
+}
+
+int main(void){
+
+    pthread_t threads[NUM_THREADS_TEST];
+    int ids[NUM_THREADS_TEST];
+
+    createLogger("testelog.txt");
+    writeLog("Um de tres frases teste");
+    writeLog("dois de tres frases teste");
+    writeLog("tres de tres frases teste");
+
+    for(int i=0; i < NUM_THREADS_TEST; i++){
+        ids[i]=i;
+        pthread_create(&threads[i], NULL, worker_func, &ids[i]);
+    }
+
+    for(int i=0; i < NUM_THREADS_TEST; i++){
+        pthread_join(threads[i], NULL);
+    }
+
+    closeLogger();
+    return 0;
+}
+
 /*
 Talvez podemos fazer com que cada Trader tenha as suas informações, tipo quando dinheiro tem, quais os seus títulos o que é que ele quer num ficheiro dividido por tabs
 , tal como fizemos para o primeiro trabalho no ficheiro da base de dados.
