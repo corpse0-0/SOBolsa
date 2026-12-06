@@ -30,7 +30,8 @@ typedef struct {
     double saldoReservado; //saldo da conta que esta reservado por uma ordem
     int carteira[NUM_ACOES]; //acoes da conta livres
     int carteiraReservada[NUM_ACOES]; //acoes da conta reservadas por uma ordem
-    pthread_mutex_t lock;
+    pthread_mutex_t lockSaldo;//mutex que atua sobre o saldo em geral
+    pthread_mutex_t lockCarteira;//mutex para a carteira em geral
 } Conta;
 
 typedef struct{

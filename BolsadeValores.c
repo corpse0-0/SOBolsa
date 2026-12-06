@@ -7,6 +7,7 @@ Matilode Moreira 132357 */
 #include <pthread.h>
 #include "types.h"
 #include "logger.h"
+#include "mercado.h"
 
 #define NUM_THREADS_TEST 20
 
@@ -20,7 +21,9 @@ void *worker_func(void *arg){
 
 int main(void){
 
-    pthread_t threads[NUM_THREADS_TEST];
+    createMercado();
+
+    /*pthread_t threads[NUM_THREADS_TEST];
     int ids[NUM_THREADS_TEST];
 
     createLogger("testelog.txt");
@@ -37,7 +40,8 @@ int main(void){
         pthread_join(threads[i], NULL);
     }
 
-    closeLogger();
+    closeLogger();*/
+    destroyMercado();
     return 0;
 }
 

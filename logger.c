@@ -1,8 +1,8 @@
+#include "logger.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
 #include <time.h>
-#include "logger.h"
 
 static FILE *logger;
 static pthread_mutex_t mutexLog; 
@@ -12,7 +12,7 @@ Se fopen falhar stderr e exit(EXIT_FAILURE)*/
 void createLogger(const char *filename){
     logger = fopen(filename, "a");
     if(logger == NULL){
-        fprintf(stderr,"Erro ao abrir o ficheiro de log");
+        perror("Erro ao abrir o ficheiro de log");
         exit(EXIT_FAILURE);
     }
 
@@ -65,6 +65,11 @@ void writeLog(const char *mensagem){
 
 /*Fecha o ficheiro e destroi o mutex.*/
 void closeLogger(void){
+    if(logger == NULL){
+        fprintf(stderr,"O logger nao existe/ nao foi criado\n");
+        exit(EXIT_FAILURE);
+    }
     fclose(logger);
-    pthread_mutex_destroy(&mutexLog); 
+    pthread_mutex_destroy(&mutexLog);
+    logger = NULL; 
 }
