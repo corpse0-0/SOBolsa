@@ -12,8 +12,8 @@ void createMercado(void){
         Conta *c = &mercado.contas[i];
         c->id = i;
         c->id_corretora = (rand() % NUM_CORRETORA);
-        c->saldoLivre = 1000.00;
-        c->saldoReservado = 0.00;
+        c->saldoLivre = 100000;
+        c->saldoReservado = 000;
         for(int j = 0; j < NUM_ACOES; j++){
             c->carteira[j]= (rand() % 10) + 1;
             c->carteiraReservada[j] = 0;

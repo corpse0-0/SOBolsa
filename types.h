@@ -13,21 +13,23 @@ typedef enum { PENDENTE, EXECUTADA, REJEITADA, ABORTADA } EstadoDaOrdem; //Indic
 #define MAX_ORDEMS 20 //numero maximo de ordens, para fazer os arrays do orderbook
 #define NUM_CORRETORA 3 //numero de corretoras no mercado
 
+//dinheiro guardado em centimos inteiros. Para nao desaparecer cash
+
 typedef struct {
     int id; //id da ordem em si
     int traderId; //id do trader que vende ou compra acao
     TipoDeOrdem tipo; // tipo de ordem, compra ou venda
     int acaoId; //id da acao involvida na ordem
     int quantidade; //quantidade a ser vendida ou comprada
-    double preco; //preço de oferta ou preço minimo aceite
+    int preco; //preço de oferta ou preço minimo aceite
     EstadoDaOrdem estado; //estado de completion da ordem
 } Ordem;
 
 typedef struct {
     int id; //id da conta
     int id_corretora;
-    double saldoLivre; //saldo da conta que pode ser usado
-    double saldoReservado; //saldo da conta que esta reservado por uma ordem
+    int saldoLivre; //saldo da conta que pode ser usado
+    int saldoReservado; //saldo da conta que esta reservado por uma ordem
     int carteira[NUM_ACOES]; //acoes da conta livres
     int carteiraReservada[NUM_ACOES]; //acoes da conta reservadas por uma ordem
     pthread_mutex_t lockSaldo;//mutex que atua sobre o saldo em geral
