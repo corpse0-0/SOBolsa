@@ -1,0 +1,5 @@
+[2026-12-07 00:14:00] : Dinheiro total em circulacao: 10000.00 euros
+[2026-12-07 00:14:00] : Numero de açoes de 0: 46
+[2026-12-07 00:14:00] : Numero de açoes de 1: 52
+[2026-12-07 00:14:00] : Numero de açoes de 2: 72
+[2026-12-07 00:14:00] : Numero de açoes de 3: 56
