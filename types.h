@@ -21,15 +21,15 @@ typedef struct {
     TipoDeOrdem tipo; // tipo de ordem, compra ou venda
     int acaoId; //id da acao involvida na ordem
     int quantidade; //quantidade a ser vendida ou comprada
-    int preco; //preço de oferta ou preço minimo aceite
+    long preco; //preço de oferta ou preço minimo aceite
     EstadoDaOrdem estado; //estado de completion da ordem
 } Ordem;
 
 typedef struct {
     int id; //id da conta
     int id_corretora;
-    int saldoLivre; //saldo da conta que pode ser usado
-    int saldoReservado; //saldo da conta que esta reservado por uma ordem
+    long saldoLivre; //saldo da conta que pode ser usado
+    long saldoReservado; //saldo da conta que esta reservado por uma ordem
     int carteira[NUM_ACOES]; //acoes da conta livres
     int carteiraReservada[NUM_ACOES]; //acoes da conta reservadas por uma ordem
     pthread_mutex_t lockSaldo;//mutex que atua sobre o saldo em geral

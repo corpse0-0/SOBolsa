@@ -12,6 +12,7 @@ void destroyMercado(void);
 
 /*Calcula os totais de dinheiro e acaoes em circulaçao
 Escreve no logger.
+Prova que o programa esta a funcionar direito e que nao desaparece nada.
 !!Não chamar quando ainda há threads a correr pq pode haver duplicaçoes ou desaparecimento de recursos.*/
 void calculadoraMercado(void);
 

@@ -23,10 +23,13 @@ int main(void){
 
     createMercado();
 
+    createLogger("testelog.txt");
+
+    calculadoraMercado();
+
     /*pthread_t threads[NUM_THREADS_TEST];
     int ids[NUM_THREADS_TEST];
 
-    createLogger("testelog.txt");
     writeLog("Um de tres frases teste");
     writeLog("dois de tres frases teste");
     writeLog("tres de tres frases teste");
@@ -38,9 +41,9 @@ int main(void){
 
     for(int i=0; i < NUM_THREADS_TEST; i++){
         pthread_join(threads[i], NULL);
-    }
+    } */
 
-    closeLogger();*/
+    closeLogger();
     destroyMercado();
     return 0;
 }
