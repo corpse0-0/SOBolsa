@@ -3,9 +3,14 @@
 #include "mercado.h"
 #include "logger.h"
 #include <pthread.h>
+#include <stdio.h>
 
-int min_id(int a, int b) {
+//ficam limitadas a este ficheiro
+static int min_id(int a, int b) {
     return (a < b) ? a : b;
+}
+static int max_id(int a, int b) {
+    return (a > b) ? a : b;
 }
 
 
@@ -14,15 +19,59 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
         writeLog("A trade deve ser feita entre contas diferentes.");
         return 1;
     }
+    //garante e reserva o dinheiro antes de tudo o resto, porque o dinheiro é o unico recurso pelo qual pode ter que esperar.
     Conta *buyer=&mercado.contas[buyerId];
-    Conta *seller=&mercado.contas[sellerId];    
+    Conta *seller=&mercado.contas[sellerId]; 
+
     pthread_mutex_lock(&buyer->lockSaldo);
+    // while e não if: ao acordar, outra thread pode ter gasto o dinheiro antes de nós
     while(buyer->saldoLivre < valor){
         pthread_cond_wait(&buyer->condSaldo, &buyer->lockSaldo);
     }
+    //guarda o saldo que é para nao estar incluido em outras trades
     buyer->saldoLivre-= valor;
     buyer->saldoReservado+= valor;
 
     pthread_mutex_unlock(&buyer->lockSaldo);
+
+    //decidem a ordem dos locks, em que o de id mais baixo é lockado primeiro
+    //prevencao de deadlocks por ordem global, depois tens que mudar isto para a supervisora
+    int idMaisBaixo = min_id(buyerId, sellerId);
+    int idMaisAlto = max_id(buyerId, sellerId);
+    Conta *maisBaixo = &mercado.contas[idMaisBaixo];
+    Conta *maisAlto = &mercado.contas[idMaisAlto];
+
+    pthread_mutex_lock(&maisBaixo->lockSaldo);
+    pthread_mutex_lock(&maisBaixo->lockCarteira);
+    pthread_mutex_lock(&maisAlto->lockSaldo);
+    pthread_mutex_lock(&maisAlto->lockCarteira);
+
+    if(seller->carteira[acaoId] < qnt){
+        //desfaz a reserva antes dos unlocks pq a reserva é zona critica
+        buyer->saldoLivre+= valor;
+        buyer->saldoReservado-= valor;
+
+        pthread_mutex_unlock(&maisBaixo->lockSaldo);
+        pthread_mutex_unlock(&maisBaixo->lockCarteira);
+        pthread_mutex_unlock(&maisAlto->lockSaldo);
+        pthread_mutex_unlock(&maisAlto->lockCarteira);
+        writeLog("Transação cancelada por insuficiencia de ações por parte do vendedor.");
+        return 1;
+    }
+
+    buyer->saldoReservado-= valor;
+    seller->saldoLivre+=valor;
+    seller->carteira[acaoId]-=qnt;
+    buyer->carteira[acaoId]+=qnt;
+
+    //acorda todos os que esperam e depois voltam todos ao seu while. Na conta do vendedor pois é ele que recebe o dinheiro.
+    pthread_cond_broadcast(&seller->condSaldo);
+    pthread_mutex_unlock(&maisBaixo->lockSaldo);
+    pthread_mutex_unlock(&maisBaixo->lockCarteira);
+    pthread_mutex_unlock(&maisAlto->lockSaldo);
+    pthread_mutex_unlock(&maisAlto->lockCarteira);
+    char msg[128];
+    snprintf(msg, sizeof(msg), "A conta: %d comprou %d acoes de %d á conta: %d por %ld.%02ld euros", buyerId, qnt, acaoId, sellerId, valor/100, valor%100);
+    writeLog(msg);
     return 0;
 }
