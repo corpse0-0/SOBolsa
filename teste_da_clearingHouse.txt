@@ -1,0 +1,14 @@
+[2026-12-08 15:52:29] : Dinheiro total em circulacao: 10000.00 euros
+[2026-12-08 15:52:29] : Numero de açoes de 0: 46
+[2026-12-08 15:52:29] : Numero de açoes de 1: 57
+[2026-12-08 15:52:29] : Numero de açoes de 2: 61
+[2026-12-08 15:52:29] : Numero de açoes de 3: 39
+[2026-12-08 15:52:29] : A conta: 1 comprou 1 acoes de 2 á conta: 2 por 10.00 euros
+[2026-12-08 15:52:29] : A trade deve ser feita entre contas diferentes.
+[2026-12-08 15:52:29] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-08 15:52:31] : Transação cancelada por insuficiencia de saldo por parte do comprador.
+[2026-12-08 15:52:31] : Dinheiro total em circulacao: 10000.00 euros
+[2026-12-08 15:52:31] : Numero de açoes de 0: 46
+[2026-12-08 15:52:31] : Numero de açoes de 1: 57
+[2026-12-08 15:52:31] : Numero de açoes de 2: 61
+[2026-12-08 15:52:31] : Numero de açoes de 3: 39

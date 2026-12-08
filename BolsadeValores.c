@@ -8,6 +8,7 @@ Matilode Moreira 132357 */
 #include "types.h"
 #include "logger.h"
 #include "mercado.h"
+#include "clearingHouse.h"
 
 #define NUM_THREADS_TEST 20
 
@@ -27,6 +28,11 @@ int main(void){
 
     calculadoraMercado();
 
+    completeTransfer(1,2,2,1,1000);
+    completeTransfer(3,3,2,1,1000);
+    completeTransfer(4,5,0,100,1000);
+    completeTransfer(4,5,0,100,200000);
+
     /*pthread_t threads[NUM_THREADS_TEST];
     int ids[NUM_THREADS_TEST];
 
@@ -42,7 +48,7 @@ int main(void){
     for(int i=0; i < NUM_THREADS_TEST; i++){
         pthread_join(threads[i], NULL);
     } */
-
+    calculadoraMercado();
     closeLogger();
     destroyMercado();
     return 0;

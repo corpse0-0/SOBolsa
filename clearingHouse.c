@@ -4,6 +4,12 @@
 #include "logger.h"
 #include <pthread.h>
 #include <stdio.h>
+#include <time.h>
+#include <errno.h>
+#define ESPERA_SALDO 2
+
+
+
 
 //ficam limitadas a este ficheiro
 static int min_id(int a, int b) {
@@ -15,6 +21,10 @@ static int max_id(int a, int b) {
 
 
 int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor){
+    struct timespec prazo;
+    clock_gettime(CLOCK_REALTIME, &prazo);
+    prazo.tv_sec += ESPERA_SALDO;
+    
     if(buyerId == sellerId){
         writeLog("A trade deve ser feita entre contas diferentes.");
         return 1;
@@ -26,7 +36,13 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     pthread_mutex_lock(&buyer->lockSaldo);
     // while e não if: ao acordar, outra thread pode ter gasto o dinheiro antes de nós
     while(buyer->saldoLivre < valor){
-        pthread_cond_wait(&buyer->condSaldo, &buyer->lockSaldo);
+
+
+        if(pthread_cond_timedwait(&buyer->condSaldo, &buyer->lockSaldo, &prazo) == ETIMEDOUT){
+            pthread_mutex_unlock(&buyer->lockSaldo);
+            writeLog("Transação cancelada por insuficiencia de saldo por parte do comprador.");
+            return 1;
+        }
     }
     //guarda o saldo que é para nao estar incluido em outras trades
     buyer->saldoLivre-= valor;
@@ -35,7 +51,9 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     pthread_mutex_unlock(&buyer->lockSaldo);
 
     //decidem a ordem dos locks, em que o de id mais baixo é lockado primeiro
-    //prevencao de deadlocks por ordem global, depois tens que mudar isto para a supervisora
+    //prevencao de deadlocks por ordem global
+    // TODO (nível Completo): trocar os pthread_mutex_lock por aquisição abortável
+    // (dono + cond), sem ordem fixa, para a supervisora poder detetar e desfazer ciclos
     int idMaisBaixo = min_id(buyerId, sellerId);
     int idMaisAlto = max_id(buyerId, sellerId);
     Conta *maisBaixo = &mercado.contas[idMaisBaixo];
