@@ -21,6 +21,7 @@ void createMercado(void){
         }
         pthread_mutex_init(&c->lockCarteira, NULL);
         pthread_mutex_init(&c->lockSaldo, NULL);
+        pthread_cond_init(&c->condSaldo, NULL);
     }
 
     for(int i = 0; i < NUM_ACOES; i++){
@@ -37,6 +38,7 @@ void destroyMercado(void){
         Conta *c = &mercado.contas[i];
         pthread_mutex_destroy(&c->lockCarteira);
         pthread_mutex_destroy(&c->lockSaldo);
+        pthread_cond_destroy(&c->condSaldo);
     }
     for(int i = 0; i < NUM_ACOES; i++){
         Acao *a = &mercado.acao[i];
@@ -59,9 +61,8 @@ void calculadoraMercado(void){
         }
     }
 
-    double dtFormatado = dinheiroTotal/100 + dinheiroTotal%100;
     char msg[128];
-    snprintf(msg, sizeof(msg), "Dinheiro total em circulacao: %.02f euros", dtFormatado);
+    snprintf(msg, sizeof(msg), "Dinheiro total em circulacao: %ld.%02ld euros", dinheiroTotal/100, dinheiroTotal%100);
     writeLog(msg);
 
     for(int k = 0; k < NUM_ACOES; k++){
