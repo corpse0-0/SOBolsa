@@ -1,0 +1,100 @@
+[2026-12-09 01:16:51] : Dinheiro total em circulacao: 10000.00 euros
+[2026-12-09 01:16:51] : Numero de açoes de 0: 62
+[2026-12-09 01:16:51] : Numero de açoes de 1: 49
+[2026-12-09 01:16:51] : Numero de açoes de 2: 47
+[2026-12-09 01:16:51] : Numero de açoes de 3: 52
+[2026-12-09 01:16:51] : A conta: 1 comprou 1 acoes de 3 á conta: 0 por 8.57 euros
+[2026-12-09 01:16:51] : A conta: 7 comprou 1 acoes de 1 á conta: 0 por 6.59 euros
+[2026-12-09 01:16:51] : A conta: 3 comprou 1 acoes de 3 á conta: 0 por 6.89 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 1 acoes de 2 á conta: 1 por 8.48 euros
+[2026-12-09 01:16:51] : A conta: 9 comprou 2 acoes de 3 á conta: 1 por 15.68 euros
+[2026-12-09 01:16:51] : A conta: 1 comprou 2 acoes de 3 á conta: 4 por 18.90 euros
+[2026-12-09 01:16:51] : A conta: 1 comprou 2 acoes de 2 á conta: 5 por 18.76 euros
+[2026-12-09 01:16:51] : A conta: 1 comprou 1 acoes de 0 á conta: 4 por 5.70 euros
+[2026-12-09 01:16:51] : A conta: 3 comprou 1 acoes de 0 á conta: 1 por 8.70 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 2 acoes de 1 á conta: 8 por 16.88 euros
+[2026-12-09 01:16:51] : A conta: 4 comprou 1 acoes de 0 á conta: 3 por 8.79 euros
+[2026-12-09 01:16:51] : A conta: 3 comprou 1 acoes de 3 á conta: 5 por 8.53 euros
+[2026-12-09 01:16:51] : A conta: 5 comprou 2 acoes de 2 á conta: 1 por 18.56 euros
+[2026-12-09 01:16:51] : A conta: 5 comprou 1 acoes de 1 á conta: 9 por 9.43 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 0 falhas e um total de 5 sucessos para o trader 1
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 1 á conta: 7 por 8.79 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 2: Falha ao realizar a venda
+[2026-12-09 01:16:51] : A conta: 3 comprou 1 acoes de 1 á conta: 4 por 9.88 euros
+[2026-12-09 01:16:51] : A conta: 8 comprou 1 acoes de 0 á conta: 0 por 6.37 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 1 acoes de 3 á conta: 8 por 7.61 euros
+[2026-12-09 01:16:51] : A conta: 5 comprou 1 acoes de 0 á conta: 6 por 5.90 euros
+[2026-12-09 01:16:51] : A conta: 4 comprou 1 acoes de 0 á conta: 3 por 5.78 euros
+[2026-12-09 01:16:51] : A conta: 1 comprou 2 acoes de 0 á conta: 4 por 14.50 euros
+[2026-12-09 01:16:51] : A conta: 4 comprou 1 acoes de 0 á conta: 9 por 7.34 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 0 á conta: 7 por 7.18 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 2: Falha ao realizar a compra
+[2026-12-09 01:16:51] : A conta: 2 comprou 2 acoes de 2 á conta: 5 por 12.00 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 2 á conta: 9 por 5.52 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 2 á conta: 8 por 9.01 euros
+[2026-12-09 01:16:51] : A conta: 3 comprou 2 acoes de 1 á conta: 2 por 13.22 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 2: Falha ao realizar a compra
+[2026-12-09 01:16:51] : Ocurreram um total de 3 falhas e um total de 6 sucessos para o trader 2
+[2026-12-09 01:16:51] : A conta: 8 comprou 2 acoes de 2 á conta: 6 por 14.46 euros
+[2026-12-09 01:16:51] : A conta: 7 comprou 1 acoes de 2 á conta: 8 por 8.92 euros
+[2026-12-09 01:16:51] : A conta: 8 comprou 1 acoes de 0 á conta: 5 por 8.41 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 0 falhas e um total de 5 sucessos para o trader 8
+[2026-12-09 01:16:51] : A conta: 9 comprou 1 acoes de 1 á conta: 7 por 8.75 euros
+[2026-12-09 01:16:51] : A conta: 8 comprou 1 acoes de 0 á conta: 7 por 8.85 euros
+[2026-12-09 01:16:51] : A conta: 5 comprou 1 acoes de 1 á conta: 7 por 9.90 euros
+[2026-12-09 01:16:51] : A conta: 9 comprou 1 acoes de 1 á conta: 7 por 7.77 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 7: Falha ao realizar a compra
+[2026-12-09 01:16:51] : A conta: 4 comprou 1 acoes de 2 á conta: 7 por 7.93 euros
+[2026-12-09 01:16:51] : A conta: 6 comprou 2 acoes de 3 á conta: 7 por 16.14 euros
+[2026-12-09 01:16:51] : A conta: 8 comprou 1 acoes de 1 á conta: 7 por 7.58 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 1 falhas e um total de 7 sucessos para o trader 7
+[2026-12-09 01:16:51] : A conta: 9 comprou 1 acoes de 3 á conta: 6 por 6.50 euros
+[2026-12-09 01:16:51] : A conta: 5 comprou 1 acoes de 1 á conta: 9 por 5.93 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 1 acoes de 2 á conta: 9 por 9.80 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 1 acoes de 3 á conta: 9 por 9.81 euros
+[2026-12-09 01:16:51] : A conta: 9 comprou 2 acoes de 3 á conta: 1 por 17.84 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 0 falhas e um total de 5 sucessos para o trader 9
+[2026-12-09 01:16:51] : A conta: 8 comprou 1 acoes de 1 á conta: 5 por 7.20 euros
+[2026-12-09 01:16:51] : A conta: 5 comprou 1 acoes de 0 á conta: 2 por 6.36 euros
+[2026-12-09 01:16:51] : A conta: 9 comprou 1 acoes de 0 á conta: 5 por 8.93 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 1 á conta: 5 por 8.42 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 5: Falha ao realizar a venda
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 5: Falha ao realizar a venda
+[2026-12-09 01:16:51] : Ocurreram um total de 2 falhas e um total de 8 sucessos para o trader 5
+[2026-12-09 01:16:51] : A conta: 4 comprou 2 acoes de 0 á conta: 3 por 19.06 euros
+[2026-12-09 01:16:51] : A conta: 3 comprou 2 acoes de 3 á conta: 8 por 12.80 euros
+[2026-12-09 01:16:51] : A conta: 3 comprou 1 acoes de 0 á conta: 5 por 8.76 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 0 falhas e um total de 5 sucessos para o trader 3
+[2026-12-09 01:16:51] : A conta: 0 comprou 2 acoes de 1 á conta: 1 por 15.12 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 1 acoes de 0 á conta: 1 por 6.48 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 2 acoes de 3 á conta: 1 por 13.90 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 0 falhas e um total de 7 sucessos para o trader 0
+[2026-12-09 01:16:51] : A conta: 7 comprou 2 acoes de 3 á conta: 4 por 18.90 euros
+[2026-12-09 01:16:51] : A conta: 1 comprou 1 acoes de 3 á conta: 4 por 9.17 euros
+[2026-12-09 01:16:51] : A conta: 4 comprou 2 acoes de 1 á conta: 6 por 16.20 euros
+[2026-12-09 01:16:51] : A conta: 4 comprou 1 acoes de 0 á conta: 3 por 5.59 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 2 á conta: 4 por 5.44 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 4: Falha ao realizar a compra
+[2026-12-09 01:16:51] : Ocurreram um total de 1 falhas e um total de 9 sucessos para o trader 4
+[2026-12-09 01:16:51] : A conta: 3 comprou 1 acoes de 2 á conta: 6 por 8.84 euros
+[2026-12-09 01:16:51] : A conta: 0 comprou 2 acoes de 1 á conta: 6 por 15.64 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 2 acoes de 1 á conta: 6 por 14.32 euros
+[2026-12-09 01:16:51] : A conta: 2 comprou 1 acoes de 1 á conta: 6 por 6.84 euros
+[2026-12-09 01:16:51] : A conta: 8 comprou 1 acoes de 0 á conta: 6 por 5.18 euros
+[2026-12-09 01:16:51] : Transação cancelada por insuficiencia de ações por parte do vendedor.
+[2026-12-09 01:16:51] : 6: Falha ao realizar a venda
+[2026-12-09 01:16:51] : A conta: 6 comprou 1 acoes de 0 á conta: 8 por 9.94 euros
+[2026-12-09 01:16:51] : A conta: 7 comprou 1 acoes de 3 á conta: 6 por 9.32 euros
+[2026-12-09 01:16:51] : Ocurreram um total de 1 falhas e um total de 7 sucessos para o trader 6
+[2026-12-09 01:16:51] : Dinheiro total em circulacao: 10000.00 euros
+[2026-12-09 01:16:51] : Numero de açoes de 0: 62
+[2026-12-09 01:16:51] : Numero de açoes de 1: 49
+[2026-12-09 01:16:51] : Numero de açoes de 2: 47
+[2026-12-09 01:16:51] : Numero de açoes de 3: 52

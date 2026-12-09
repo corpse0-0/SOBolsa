@@ -14,7 +14,7 @@ void createMercado(void){
         c->id = i;
         c->id_corretora = (rand() % NUM_CORRETORA);
         c->saldoLivre = 100000;
-        c->saldoReservado = 000;
+        c->saldoReservado = 0;
         for(int j = 0; j < NUM_ACOES; j++){
             c->carteira[j]= (rand() % 10) + 1;
             c->carteiraReservada[j] = 0;

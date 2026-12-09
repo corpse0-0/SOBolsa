@@ -8,17 +8,8 @@ Matilode Moreira 132357 */
 #include "types.h"
 #include "logger.h"
 #include "mercado.h"
+#include "trader.h"
 #include "clearingHouse.h"
-
-#define NUM_THREADS_TEST 20
-
-void *worker_func(void *arg){
-    int id =* ((int *)arg);
-    char msg[64];
-    snprintf(msg, sizeof(msg), "sou a thread %d", id);
-    writeLog(msg);
-    return NULL;
-}
 
 int main(void){
 
@@ -28,26 +19,17 @@ int main(void){
 
     calculadoraMercado();
 
-    completeTransfer(1,2,2,1,1000);
-    completeTransfer(3,3,2,1,1000);
-    completeTransfer(4,5,0,100,1000);
-    completeTransfer(4,5,0,100,200000);
+    pthread_t threads[NUM_TRADERS];
+    int ids[NUM_TRADERS];
 
-    /*pthread_t threads[NUM_THREADS_TEST];
-    int ids[NUM_THREADS_TEST];
-
-    writeLog("Um de tres frases teste");
-    writeLog("dois de tres frases teste");
-    writeLog("tres de tres frases teste");
-
-    for(int i=0; i < NUM_THREADS_TEST; i++){
+    for(int i=0; i < NUM_TRADERS; i++){
         ids[i]=i;
-        pthread_create(&threads[i], NULL, worker_func, &ids[i]);
+        pthread_create(&threads[i], NULL, trade, &ids[i]);
     }
-
-    for(int i=0; i < NUM_THREADS_TEST; i++){
+    for(int i=0; i < NUM_TRADERS; i++){
         pthread_join(threads[i], NULL);
-    } */
+    } 
+
     calculadoraMercado();
     closeLogger();
     destroyMercado();
