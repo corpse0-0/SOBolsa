@@ -35,6 +35,10 @@ typedef struct {
     pthread_mutex_t lockSaldo;//mutex que atua sobre o saldo em geral
     pthread_mutex_t lockCarteira;//mutex para a carteira em geral
     pthread_cond_t condSaldo; //cond para o saldo
+    int donoSaldo; //ID do trader que retém o Saldo
+    int donoCarteira; // ID  do trader que retém a Carteira
+    pthread_cond_t condDonoSaldo; //Condição de espera de libertação do Saldo
+    pthread_cond_t condDonoCarteira; //Condição de eespera de libertação da Carteira
 } Conta;
 
 typedef struct{
