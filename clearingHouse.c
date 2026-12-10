@@ -42,7 +42,7 @@ int completeTransfer(int traderId, int buyerId, int sellerId, int acaoId, int qn
     // Valida os IDs da contas
     if (buyerId < 0 || buyerId >= NUM_TRADERS ||
         sellerId < 0 || sellerId >= NUM_TRADERS||
-        executorId < 0 || executorId >= NUM_TRADERS) {
+        traderId < 0 || traderId >= NUM_TRADERS) {
 
         writeLog("Transacao rejeitada: ID de conta invalido.");
         return 1;
