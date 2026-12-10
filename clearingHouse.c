@@ -37,14 +37,17 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
         supervisorClearWait(executorId);
         supervisorRegisterWait(executorId, *donoRecurso);
 
+        //liberta o lock enquanto dorme para o dono conseguir libertar o recurso, e depois volta a tranca-lo ao acordar
         int espera = pthread_cond_timedwait(cond,lock,prazo);
 
+        //a thread pode ter sido acordada pela supervisora por ter sido escolhida como vitima
         if(supervisorShouldAbort(executorId)){
             supervisorClearWait(executorId);
             pthread_mutex_unlock(lock);
             return RECURSO_ABORTADO;
         }
 
+        //verifica tambem se o recurso n ficou livre no momento exato do timeout
         if(espera == ETIMEDOUT && *donoRecurso != -1){
             supervisorClearWait(executorId);
             pthread_mutex_unlock(lock);
@@ -54,12 +57,17 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
     }
 
     *donoRecurso = executorId;
+    //faz clear wait pq ja tem o recurso nao precisa mais de esperar.
     supervisorClearWait(executorId);
     pthread_mutex_unlock(lock);
     return RECURSO_OK;
 }
 
-static int libertarRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond ,const struct timespec *prazo){
+static int libertarRecurso(int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond){
+    pthread_mutex_lock(lock);
+    *donoRecurso = -1;//diz que o recurso ja esta livre
+    pthread_cond_broadcast(cond);
+    pthread_mutex_unlock(lock);   
 
 }
 
