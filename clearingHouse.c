@@ -323,3 +323,21 @@ rollback:
     writeLog(msgRollback);
     return codigoRetorno;
 }
+
+
+void clearingHouseAbortWakeup(int traderId) {
+    (void)traderId;
+
+    for (int i = 0; i < NUM_TRADERS; i++) {
+        Conta *c = &mercado.contas[i];
+
+        pthread_mutex_lock(&c->lockSaldo);
+        pthread_cond_broadcast(&c->condSaldo);
+        pthread_cond_broadcast(&c->condDonoSaldo);
+        pthread_mutex_unlock(&c->lockSaldo);
+
+        pthread_mutex_lock(&c->lockCarteira);
+        pthread_cond_broadcast(&c->condDonoCarteira);
+        pthread_mutex_unlock(&c->lockCarteira);
+    }
+}
