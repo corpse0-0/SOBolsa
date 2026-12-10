@@ -107,6 +107,7 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     //guarda o saldo que é para nao estar incluido em outras trades
     buyer->saldoLivre-= valor;
     buyer->saldoReservado+= valor;
+    dinheiroReservado = 1;
 
     pthread_mutex_unlock(&buyer->lockSaldo);
 
@@ -125,6 +126,7 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     pthread_mutex_lock(&maisAlto->lockCarteira);
 
     if(seller->carteira[acaoId] < qnt){
+
         //desfaz a reserva antes dos unlocks pq a reserva é zona critica
         buyer->saldoLivre+= valor;
         buyer->saldoReservado-= valor;
