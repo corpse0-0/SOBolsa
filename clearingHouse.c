@@ -32,10 +32,11 @@ static void devolverReserva(Conta *buyer, long valor) {
 }
 
 
-int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor){
+int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int qnt, long valor){
     // Valida os IDs da contas
     if (buyerId < 0 || buyerId >= NUM_TRADERS ||
-        sellerId < 0 || sellerId >= NUM_TRADERS) {
+        sellerId < 0 || sellerId >= NUM_TRADERS||
+        executorId < 0 || executorId >= NUM_TRADERS) {
 
         writeLog("Transacao rejeitada: ID de conta invalido.");
         return 1;
@@ -76,7 +77,7 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
 
         
         //Verifica se a supervisor pediu que abortasse a transação
-        if (supervisorShouldAbort(buyerId)){
+        if (supervisorShouldAbort(executorId)){
                 pthread_mutex_unlock(&buyer->lockSaldo);
                 writeLog("Transacao interrompida por pedido de abort.");
                 return 1;
@@ -98,7 +99,7 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     }
 
     // Evita guardar saldo se existir pedido de abort pela supervisor
-    if (supervisorShouldAbort(buyerId)) {
+    if (supervisorShouldAbort(executorId)) {
         pthread_mutex_unlock(&buyer->lockSaldo);
         writeLog("Transacao cancelada antes da reserva por pedido de abort.");
         return 1;

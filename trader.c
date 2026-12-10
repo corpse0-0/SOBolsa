@@ -51,7 +51,7 @@ void *trade(void *arg){
             tipoOpp = "venda";
         }
 
-        if(completeTransfer(comprador, vendedor,acaoCV,qnt,ppa*qnt) == 0){
+        if(completeTransfer(id, comprador, vendedor,acaoCV,qnt,ppa*qnt) == 0){
                 sucessos+=1;
                 //char msg[128];
                 //snprintf(msg, sizeof(msg), "Foi realizada uma %s pela conta %d, de %d shares da acao %d, por %ld.%02ld euros cada", tipoOpp, id, qnt, acaoCV, ppa/100, ppa%100);
