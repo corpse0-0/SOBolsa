@@ -23,36 +23,6 @@ static int max_id(int a, int b) {
     return (a > b) ? a : b;
 }
 
-static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond ,const struct timespec *prazo){
-    pthread_mutex_lock(lock);
-
-    while(*donoRecurso != -1 && *donoRecurso != executorId){
-        supervisorClearWait(executorId);
-        supervisorRegisterWait(executorId, *donoRecurso);
-
-        int espera = pthread_cond_timedwait(cond,lock,prazo);
-
-        if(supervisorShouldAbort(executorId)){
-            supervisorClearWait(executorId);
-            pthread_mutex_unlock(lock);
-            return RECURSO_ABORTADO;
-        }
-
-        if(espera == ETIMEDOUT && *donoRecurso == executorId){
-            supervisorClearWait(executorId);
-            pthread_mutex_unlock(lock);
-            return RECURSO_TIMEOUT;
-        }
-
-    }
-
-    *donoRecurso = executorId;
-    supervisorClearWait(executorId);
-    pthread_mutex_unlock(lock);
-    return RECURSO_OK;
-}
-
-
 /*tenta ficar com um recurso(saldo ou carteira) esperando se outro trader a tiver
 OK significa que ja pode ter acesso ao recurso
 Abortado significa que o supervisor escolheu este como vitima num deadlock
