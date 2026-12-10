@@ -207,7 +207,7 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
      }
      saldoBuyerAdquirido = 1;
 
-    resultado = adquirirRecurso(executorId, (int *)&buyer->donoCarteira, &buyer->lockCarteira, &buyer->condDonoCarteira, &prazo);
+    resultado = adquirirRecurso(executorId, &buyer->donoCarteira, &buyer->lockCarteira, &buyer->condDonoCarteira, &prazo);
 
     if (resultado != RECURSO_OK) {
             codigoRetorno = (resultado == RECURSO_ABORTADO || resultado == RECURSO_TIMEOUT) ? 2 : 1;
