@@ -32,7 +32,7 @@ static void devolverReserva(Conta *buyer, long valor) {
 }
 
 
-int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int qnt, long valor){
+int completeTransfer(int traderId, int buyerId, int sellerId, int acaoId, int qnt, long valor) {
     // Valida os IDs da contas
     if (buyerId < 0 || buyerId >= NUM_TRADERS ||
         sellerId < 0 || sellerId >= NUM_TRADERS||
