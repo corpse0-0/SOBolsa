@@ -225,50 +225,101 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
     
     saldoSellerAdquirido = 1;
 
-    //decidem a ordem dos locks, em que o de id mais baixo é lockado primeiro
-    //prevencao de deadlocks por ordem global
-    // TODO (nível Completo): trocar os pthread_mutex_lock por aquisição abortável
-    // (dono + cond), sem ordem fixa, para a supervisora poder detetar e desfazer ciclos
-    int idMaisBaixo = min_id(buyerId, sellerId);
-    int idMaisAlto = max_id(buyerId, sellerId);
-    Conta *maisBaixo = &mercado.contas[idMaisBaixo];
-    Conta *maisAlto = &mercado.contas[idMaisAlto];
+    resultado = adquirirRecurso(executorId, &seller->donoCarteira, &seller->lockCarteira, &seller->condDonoCarteira, &prazo);
 
-    pthread_mutex_lock(&maisBaixo->lockSaldo);
-    pthread_mutex_lock(&maisBaixo->lockCarteira);
-    pthread_mutex_lock(&maisAlto->lockSaldo);
-    pthread_mutex_lock(&maisAlto->lockCarteira);
-
-    if(seller->carteira[acaoId] < qnt){
-
-        pthread_mutex_unlock(&maisBaixo->lockSaldo);
-        pthread_mutex_unlock(&maisBaixo->lockCarteira);
-        pthread_mutex_unlock(&maisAlto->lockSaldo);
-        pthread_mutex_unlock(&maisAlto->lockCarteira);
-
-        if (dinheiroReservado) {
-            devolverReserva(buyer, valor);
-            dinheiroReservado = 0;
-        }
-
-        writeLog("Transação cancelada por insuficiencia de ações por parte do vendedor.");
-        return 1;
+    if (resultado != RECURSO_OK) {
+        codigoRetorno = (resultado == RECURSO_ABORTADO || resultado == RECURSO_TIMEOUT) ? 2 : 1;
+        motivoRollback = "Falha ao adquirir a carteira do vendedor.";
+        goto rollback;
     }
 
-    buyer->saldoReservado -= valor;
-    dinheiroReservado = 0;
-    seller->saldoLivre += valor;
-    seller->carteira[acaoId]-=qnt;
-    buyer->carteira[acaoId]+=qnt;
+    carteiraSellerAdquirida = 1;
 
-    //acorda todos os que esperam e depois voltam todos ao seu while. Na conta do vendedor pois é ele que recebe o dinheiro.
+    // Não começa a transferência se já existe pedido de abort.
+    if (supervisorShouldAbort(executorId)) {
+        codigoRetorno = 2;
+        motivoRollback = "Transacao abortada antes da transferencia.";
+        goto rollback;
+    }
+    // Verifica se o vendedor tem ações suficientes.
+    pthread_mutex_lock(&seller->lockCarteira);
+
+    if (seller->carteira[acaoId] < qnt) {
+        pthread_mutex_unlock(&seller->lockCarteira);
+
+        codigoRetorno = 1;
+        motivoRollback = "Vendedor sem acoes suficientes.";
+        goto rollback;
+    }
+    seller->carteira[acaoId] -= qnt;
+
+    pthread_mutex_unlock(&seller->lockCarteira);
+
+    // Transfere o dinheiro reservado para o vendedor.
+    pthread_mutex_lock(&buyer->lockSaldo);
+    buyer->saldoReservado -= valor;
+    pthread_mutex_unlock(&buyer->lockSaldo);
+    dinheiroReservado = 0;
+
+    pthread_mutex_lock(&seller->lockSaldo);
+    seller->saldoLivre += valor;
     pthread_cond_broadcast(&seller->condSaldo);
-    pthread_mutex_unlock(&maisBaixo->lockSaldo);
-    pthread_mutex_unlock(&maisBaixo->lockCarteira);
-    pthread_mutex_unlock(&maisAlto->lockSaldo);
-    pthread_mutex_unlock(&maisAlto->lockCarteira);
-    char msg[128];
-    snprintf(msg, sizeof(msg), "A conta: %d comprou %d acoes de %d á conta: %d por %ld.%02ld euros", buyerId, qnt, acaoId, sellerId, valor/100, valor%100);
+    pthread_mutex_unlock(&seller->lockSaldo);
+
+    pthread_mutex_lock(&buyer->lockCarteira);
+    buyer->carteira[acaoId] += qnt;
+    pthread_mutex_unlock(&buyer->lockCarteira);
+
+
+    // Entregar as ações ao comprador.
+    libertarRecurso(executorId, &seller->donoCarteira, &seller->lockCarteira, &seller->condDonoCarteira);
+    carteiraSellerAdquirida = 0;
+ 
+    libertarRecurso( executorId, &seller->donoSaldo, &seller->lockSaldo, &seller->condDonoSaldo);
+    saldoSellerAdquirido = 0;
+
+    libertarRecurso(executorId, &buyer->donoCarteira, &buyer->lockCarteira, &buyer->condDonoCarteira);
+    carteiraBuyerAdquirida = 0;
+
+    libertarRecurso(executorId, &buyer->donoSaldo, &buyer->lockSaldo, &buyer->condDonoSaldo);
+    saldoBuyerAdquirido = 0;
+
+    char msg[160];
+    snprintf(msg, sizeof(msg), "A conta %d comprou %d acoes de %d a conta %d por %ld.%02ld euros.", buyerId, qnt, acaoId, sellerId, valor / 100, valor % 100);
     writeLog(msg);
     return 0;
+
+rollback:
+    // Liberta apenas os recursos que esta transação adquiriu.
+    if (carteiraSellerAdquirida) {
+        libertarRecurso(executorId, &seller->donoCarteira, &seller->lockCarteira, &seller->condDonoCarteira);
+    }
+
+    if (saldoSellerAdquirido) {
+        libertarRecurso(executorId, &seller->donoSaldo, &seller->lockSaldo, &seller->condDonoSaldo);
+    }
+
+    if (carteiraBuyerAdquirida) {
+        libertarRecurso(executorId, &buyer->donoCarteira, &buyer->lockCarteira, &buyer->condDonoCarteira);
+    }
+
+    if (saldoBuyerAdquirido) {
+        libertarRecurso(executorId, &buyer->donoSaldo, &buyer->lockSaldo, &buyer->condDonoSaldo);
+    }
+
+    // Devolve o dinheiro reservado ao comprador.
+    if (dinheiroReservado) {
+        devolverReserva(buyer, valor);
+        dinheiroReservado = 0;
+    }
+// Só confirma o abort se a supervisora realmente o pediu.
+    if (supervisorShouldAbort(executorId)) {
+        supervisorAcknowledgeAbort(executorId);
+        codigoRetorno = 2;
+    }
+
+    char msgRollback[256];
+    snprintf(msgRollback, sizeof(msgRollback), "Rollback da transacao do trader %d: %s", executorId, motivoRollback != NULL ? motivoRollback : "motivo desconhecido");
+    writeLog(msgRollback);
+    return codigoRetorno;
 }
