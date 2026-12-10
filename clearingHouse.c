@@ -52,7 +52,7 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
     return RECURSO_OK;
 }
 
-static int libertarRecurso(int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond){
+static void libertarRecurso(int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond){
     pthread_mutex_lock(lock);
     *donoRecurso = -1;//diz que o recurso ja esta livre
     pthread_cond_broadcast(cond);
