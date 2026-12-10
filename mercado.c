@@ -45,6 +45,9 @@ void destroyMercado(void){
         pthread_mutex_destroy(&c->lockCarteira);
         pthread_mutex_destroy(&c->lockSaldo);
         pthread_cond_destroy(&c->condSaldo);
+        //Destrui as condições dos recursos abortáveis 
+        pthread_cond_destroy(&c->condDonoSaldo);
+        pthread_cond_destroy(&c->condDonoCarteira);
     }
     for(int i = 0; i < NUM_ACOES; i++){
         Acao *a = &mercado.acao[i];
