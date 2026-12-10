@@ -241,8 +241,6 @@ static void dfs(int atual, DFSInfo *info) {
     info->estado[atual] = 2;
 }
 
-
-
 static int encontrarDeadlock(DFSInfo *info) {
 
 /* Inicializa a informação da necessária para a pesquisa */
@@ -359,11 +357,6 @@ Recebe 1 se foi encontrado um ciclo e 0 se não foi encontrado*/
                 abortRequested[vitima] = 1;
 /*Aumenta o contador de aborts dessa vitima*/
                 numeroAborts[vitima]++;
-
-/*Remove as dependencias de saída da vitima pois essa transação foi marcada para abortar e as suas esperas deixam de ser consideradas válidas*/
-                for (int i = 0; i < NUM_TRADERS; i++) {
-                    dependencias[vitima][i] = 0;
-                }
             }
         }
 
