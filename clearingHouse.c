@@ -141,8 +141,9 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
         return 1;
     }
 
-    buyer->saldoReservado-= valor;
-    seller->saldoLivre+=valor;
+    buyer->saldoReservado -= valor;
+    dinheiroReservado = 0;
+    seller->saldoLivre += valor;
     seller->carteira[acaoId]-=qnt;
     buyer->carteira[acaoId]+=qnt;
 
