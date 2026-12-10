@@ -127,6 +127,7 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
     
     int codigoRetorno = 1;
     const char *motivoRollback = NULL;
+    struct timespec prazo;
 
     if (clock_gettime(CLOCK_REALTIME, &prazo) != 0) {
         writeLog("Erro ao obter a hora para controlar o timeout.");
