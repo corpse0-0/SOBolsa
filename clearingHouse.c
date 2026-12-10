@@ -52,12 +52,16 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
     return RECURSO_OK;
 }
 
+
 static void libertarRecurso(int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond){
     pthread_mutex_lock(lock);
-    *donoRecurso = -1;//diz que o recurso ja esta livre
-    pthread_cond_broadcast(cond);
-    pthread_mutex_unlock(lock);   
+    
+    if (*donoRecurso == executorId) {
+        *donoRecurso = -1;
+        pthread_cond_broadcast(cond);
+    }
 
+    pthread_mutex_unlock(lock);
 }
 
 //Esta função devolve ao comprador o dinheiro que tinha sido reservado
