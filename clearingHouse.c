@@ -77,6 +77,14 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
         }
 
     }
+
+    // Evita guardar saldo se existir pedido de abort pela supervisor
+    if (supervisorShouldAbort(buyerId)) {
+        pthread_mutex_unlock(&buyer->lockSaldo);
+        writeLog("Transacao cancelada antes da reserva por pedido de abort.");
+        return 1;
+    }
+    
     //guarda o saldo que é para nao estar incluido em outras trades
     buyer->saldoLivre-= valor;
     buyer->saldoReservado+= valor;
