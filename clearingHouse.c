@@ -8,6 +8,9 @@
 #include <time.h>
 #include <errno.h>
 #define ESPERA_SALDO 2
+#define RECURSO_OK        0
+#define RECURSO_ABORTADO  1
+#define RECURSO_TIMEOUT   2
 
 
 
@@ -18,6 +21,44 @@ static int min_id(int a, int b) {
 }
 static int max_id(int a, int b) {
     return (a > b) ? a : b;
+}
+
+/*tenta ficar com um recurso(saldo ou carteira) esperando se outro trader a tiver
+OK significa que ja pode ter acesso ao recurso
+Abortado significa que o supervisor escolheu este como vitima num deadlock
+TIMEOUT significa que acabou o tempo.
+No fim nada fica locked, quem diz de quem é o recurso é o dono e nao o mutex.*/
+static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond ,const struct timespec *prazo){
+    pthread_mutex_lock(lock);
+
+    while(*donoRecurso != -1 && *donoRecurso != executorId){
+        supervisorClearWait(executorId);
+        supervisorRegisterWait(executorId, *donoRecurso);
+
+        int espera = pthread_cond_timedwait(cond,lock,prazo);
+
+        if(supervisorShouldAbort(executorId)){
+            supervisorClearWait(executorId);
+            pthread_mutex_unlock(lock);
+            return RECURSO_ABORTADO;
+        }
+
+        if(espera == ETIMEDOUT && *donoRecurso != -1){
+            supervisorClearWait(executorId);
+            pthread_mutex_unlock(lock);
+            return RECURSO_TIMEOUT;
+        }
+
+    }
+
+    *donoRecurso = executorId;
+    supervisorClearWait(executorId);
+    pthread_mutex_unlock(lock);
+    return RECURSO_OK;
+}
+
+static int libertarRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond ,const struct timespec *prazo){
+
 }
 
 //Esta função devolve ao comprador o dinheiro que tinha sido reservado
