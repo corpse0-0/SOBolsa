@@ -12,17 +12,6 @@
 #define RECURSO_ABORTADO  1
 #define RECURSO_TIMEOUT   2
 
-
-
-
-//ficam limitadas a este ficheiro
-static int min_id(int a, int b) {
-    return (a < b) ? a : b;
-}
-static int max_id(int a, int b) {
-    return (a > b) ? a : b;
-}
-
 /*tenta ficar com um recurso(saldo ou carteira) esperando se outro trader a tiver
 OK significa que ja pode ter acesso ao recurso
 Abortado significa que o supervisor escolheu este como vitima num deadlock
