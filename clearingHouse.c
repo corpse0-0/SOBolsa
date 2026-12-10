@@ -21,6 +21,28 @@ static int max_id(int a, int b) {
 
 
 int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor){
+    // Valida os IDs da contas
+    if (buyerId < 0 || buyerId >= NUM_TRADERS ||
+        sellerId < 0 || sellerId >= NUM_TRADERS) {
+
+        writeLog("Transacao rejeitada: ID de conta invalido.");
+        return 1;
+    }
+
+    // Impede que hajam transações entre a mesma conta
+    if (buyerId == sellerId) {
+        writeLog("A trade deve ser feita entre contas diferentes.");
+        return 1;
+    }
+
+    //Valida a ação, a quantidade e o valor
+    if (acaoId < 0 || acaoId >= NUM_ACOES ||
+        qnt <= 0 || valor <= 0) {
+
+        writeLog("Transacao rejeitada: parametros invalidos.");
+        return 1;
+    }
+    
     struct timespec prazo;
     clock_gettime(CLOCK_REALTIME, &prazo);
     prazo.tv_sec += ESPERA_SALDO;
