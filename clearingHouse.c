@@ -113,16 +113,28 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
         writeLog("Transacao rejeitada: parametros invalidos.");
         return 1;
     }
-    
-    struct timespec prazo;
-    clock_gettime(CLOCK_REALTIME, &prazo);
-    prazo.tv_sec += ESPERA_SALDO;
+
     
     //garante e reserva o dinheiro antes de tudo o resto, porque o dinheiro é o unico recurso pelo qual pode ter que esperar.
     Conta *buyer=&mercado.contas[buyerId];
     Conta *seller=&mercado.contas[sellerId]; 
     int dinheiroReservado = 0;
 
+    // Flags que indicam quais recursos foram adquiridos.
+    int saldoBuyerAdquirido = 0;
+    int carteiraBuyerAdquirida = 0;
+    int saldoSellerAdquirido = 0;
+    int carteiraSellerAdquirida = 0;
+    
+    int codigoRetorno = 1;
+    const char *motivoRollback = NULL;
+
+    if (clock_gettime(CLOCK_REALTIME, &prazo) != 0) {
+        writeLog("Erro ao obter a hora para controlar o timeout.");
+        return 1;
+    }
+
+    prazo.tv_sec += ESPERA_SALDO;
     pthread_mutex_lock(&buyer->lockSaldo);
     // while e não if: ao acordar, outra thread pode ter gasto o dinheiro antes de nós
     while(buyer->saldoLivre < valor){
@@ -135,11 +147,15 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
 
         
         //Verifica se a supervisor pediu que abortasse a transação
-        if (supervisorShouldAbort(executorId)){
-                pthread_mutex_unlock(&buyer->lockSaldo);
-                writeLog("Transacao interrompida por pedido de abort.");
-                return 1;
+       if (supervisorShouldAbort(executorId)) {
+            pthread_mutex_unlock(&buyer->lockSaldo);
+            supervisorClearWait(executorId);
+            supervisorAcknowledgeAbort(executorId);
+
+            writeLog("Transacao abortada enquanto aguardava saldo.");
+            return 2;
         }
+
 
         if (resultado == ETIMEDOUT && buyer->saldoLivre < valor) {
             pthread_mutex_unlock(&buyer->lockSaldo);
@@ -157,10 +173,14 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
     }
 
     // Evita guardar saldo se existir pedido de abort pela supervisor
+     // Verificar novamente antes de reservar.
     if (supervisorShouldAbort(executorId)) {
         pthread_mutex_unlock(&buyer->lockSaldo);
-        writeLog("Transacao cancelada antes da reserva por pedido de abort.");
-        return 1;
+        supervisorClearWait(executorId);
+        supervisorAcknowledgeAbort(executorId);
+
+        writeLog("Transacao abortada antes da reserva do dinheiro.");
+        return 2;
     }
     
     //guarda o saldo que é para nao estar incluido em outras trades
@@ -169,6 +189,41 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
     dinheiroReservado = 1;
 
     pthread_mutex_unlock(&buyer->lockSaldo);
+    // O prazo dos quatro recursos começa depois da reserva do dinheiro.
+    if (clock_gettime(CLOCK_REALTIME, &prazo) != 0) {
+        motivoRollback = "Erro ao obter a hora para controlar os recursos.";
+        codigoRetorno = 1;
+        goto rollback;
+    }
+
+    prazo.tv_sec += ESPERA_SALDO;
+
+    int resultado = adquirirRecurso(executorId, &buyer->donoSaldo, &buyer->lockSaldo, &buyer->condDonoSaldo, &prazo);
+
+     if (resultado != RECURSO_OK) {
+            codigoRetorno = (resultado == RECURSO_ABORTADO || resultado == RECURSO_TIMEOUT) ? 2 : 1;
+            motivoRollback = "Falha ao adquirir o saldo do comprador.";
+            goto rollback;
+     }
+     saldoBuyerAdquirido = 1;
+
+    resultado = adquirirRecurso(executorId, (int *)&buyer->donoCarteira, &buyer->lockCarteira, &buyer->condDonoCarteira, &prazo);
+
+    if (resultado != RECURSO_OK) {
+            codigoRetorno = (resultado == RECURSO_ABORTADO || resultado == RECURSO_TIMEOUT) ? 2 : 1;
+            motivoRollback = "Falha ao adquirir a carteira do comprador.";
+            goto rollback;
+    }
+    carteiraBuyerAdquirida = 1;
+    resultado = adquirirRecurso(executorId, &seller->donoSaldo, &seller->lockSaldo, &seller->condDonoSaldo, &prazo);
+
+     if (resultado != RECURSO_OK) {
+            codigoRetorno = (resultado == RECURSO_ABORTADO || resultado == RECURSO_TIMEOUT) ? 2 : 1;
+            motivoRollback = "Falha ao adquirir o saldo do vendedor.";
+            goto rollback;
+    }
+    
+    saldoSellerAdquirido = 1;
 
     //decidem a ordem dos locks, em que o de id mais baixo é lockado primeiro
     //prevencao de deadlocks por ordem global
