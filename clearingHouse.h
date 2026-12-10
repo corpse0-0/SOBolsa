@@ -11,4 +11,7 @@ A thread pode ficar á espera que o saldo do comprador seja sufeciente.
 Relatorio: int pq assim podemos adicionar razoes de falha se virmos necessidade de tal. Falha se os ids forem iguais*/
 int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor);
 
+/*Esta função permite á supervisor acordar um trader que esteja à espera do saldo*/
+void clearingHouseWakeTrader(int traderId);
+
 #endif
