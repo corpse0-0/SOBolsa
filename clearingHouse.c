@@ -62,10 +62,18 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     //garante e reserva o dinheiro antes de tudo o resto, porque o dinheiro é o unico recurso pelo qual pode ter que esperar.
     Conta *buyer=&mercado.contas[buyerId];
     Conta *seller=&mercado.contas[sellerId]; 
+    int dinheiroReservado = 0;
 
     pthread_mutex_lock(&buyer->lockSaldo);
     // while e não if: ao acordar, outra thread pode ter gasto o dinheiro antes de nós
     while(buyer->saldoLivre < valor){
+        
+        int resultado = pthread_cond_timedwait(
+                &buyer->condSaldo,
+                &buyer->lockSaldo,
+                &prazo
+            );
+
         
         //Verifica se a supervisor pediu que abortasse a transação
         if (supervisorShouldAbort(buyerId)){
@@ -74,7 +82,7 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
                 return 1;
         }
 
-        if(pthread_cond_timedwait(&buyer->condSaldo, &buyer->lockSaldo, &prazo) == ETIMEDOUT){
+        if (resultado == ETIMEDOUT && buyer->saldoLivre < valor) {
             pthread_mutex_unlock(&buyer->lockSaldo);
             writeLog("Transação cancelada por insuficiencia de saldo por parte do comprador.");
             return 1;
