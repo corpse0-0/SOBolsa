@@ -284,6 +284,10 @@ int completeTransfer(int executorId, int buyerId, int sellerId, int acaoId, int 
     libertarRecurso(executorId, &buyer->donoSaldo, &buyer->lockSaldo, &buyer->condDonoSaldo);
     saldoBuyerAdquirido = 0;
 
+    if (supervisorShouldAbort(executorId)) {
+        supervisorAcknowledgeAbort(executorId);
+        writeLog("Pedido de abort recebido durante a transferencia; transacao concluida.");
+    }
     char msg[160];
     snprintf(msg, sizeof(msg), "A conta %d comprou %d acoes de %d a conta %d por %ld.%02ld euros.", buyerId, qnt, acaoId, sellerId, valor / 100, valor % 100);
     writeLog(msg);
