@@ -20,6 +20,17 @@ static int max_id(int a, int b) {
     return (a > b) ? a : b;
 }
 
+//Esta função devolve ao comprador o dinheiro que tinha sido reservado
+static void devolverReserva(Conta *buyer, long valor) {
+    pthread_mutex_lock(&buyer->lockSaldo);
+    
+    buyer->saldoReservado -= valor;
+    buyer->saldoLivre += valor;
+
+    pthread_cond_broadcast(&buyer->condSaldo);
+    pthread_mutex_unlock(&buyer->lockSaldo);
+}
+
 
 int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor){
     // Valida os IDs da contas
