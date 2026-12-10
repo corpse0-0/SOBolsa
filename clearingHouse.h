@@ -1,7 +1,21 @@
 #ifndef CLEARING_HOUSE_H
 #define CLEARING_HOUSE_H
 
-
+/*
+ * Executa uma transferência de recursos entre duas contas.
+ *
+ * traderId: ID do trader que executa a transação.
+ * buyerId: ID da conta do comprador.
+ * sellerId: ID da conta do vendedor.
+ * acaoId: ID da ação transacionada.
+ * qnt: quantidade de ações.
+ * valor: valor total da transação, em cêntimos.
+ *
+ * Retorno:
+ * 0 - transferência concluída com sucesso.
+ * 1 - falha na transferência.
+ * 2 - transação abortada ou timeout.
+ */
 /*Faz a transferencia de recursos entre contas quando á sucesso.
 Escreve no Log o seu resultado.
 O valor é total da transacao em centimos.
