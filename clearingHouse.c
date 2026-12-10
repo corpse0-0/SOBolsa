@@ -53,9 +53,9 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
 }
 
 
-static void libertarRecurso(int executorID, int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond){
+static void libertarRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock, pthread_cond_t *cond) {
     pthread_mutex_lock(lock);
-    
+
     if (*donoRecurso == executorId) {
         *donoRecurso = -1;
         pthread_cond_broadcast(cond);
