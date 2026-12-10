@@ -37,11 +37,10 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
             return RECURSO_ABORTADO;
         }
 
-        //verifica tambem se o recurso n ficou livre no momento exato do timeout
-        if(espera == ETIMEDOUT && *donoRecurso != -1){
+        if (espera != 0 && espera != ETIMEDOUT) {
             supervisorClearWait(executorId);
             pthread_mutex_unlock(lock);
-            return RECURSO_TIMEOUT;
+            return RECURSO_ERRO;
         }
 
             // O prazo terminou e o recurso continua ocupado por outro trader.
