@@ -11,15 +11,16 @@
 #define RECURSO_OK        0
 #define RECURSO_ABORTADO  1
 #define RECURSO_TIMEOUT   2
+#define RECURSO_ERRO 3
 
 /*tenta ficar com um recurso(saldo ou carteira) esperando se outro trader a tiver
 OK significa que ja pode ter acesso ao recurso
 Abortado significa que o supervisor escolheu este como vitima num deadlock
 TIMEOUT significa que acabou o tempo.
 No fim nada fica locked, quem diz de quem é o recurso é o dono e nao o mutex.*/
-static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock,pthread_cond_t *cond ,const struct timespec *prazo){
-    pthread_mutex_lock(lock);
 
+static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lock, pthread_cond_t *cond, const struct timespec *prazo) {
+    pthread_mutex_lock(lock);
     //verifica se o resurso tem um dono (!= -1) e se esse dono nao é a propria thread que pede para o adiquirir
     while(*donoRecurso != -1 && *donoRecurso != executorId){
         //apaga-se a espera antiga e pede-se uma nova pq o dono pode mudar durante a espera. E a matriz mostra sempre o verdadeiro dono
@@ -43,6 +44,19 @@ static int adquirirRecurso(int executorId, int *donoRecurso, pthread_mutex_t *lo
             return RECURSO_TIMEOUT;
         }
 
+            // O prazo terminou e o recurso continua ocupado por outro trader.
+        if (espera == ETIMEDOUT && *donoRecurso != -1 && *donoRecurso != executorId) {
+            supervisorClearWait(executorId);
+            pthread_mutex_unlock(lock);
+            return RECURSO_TIMEOUT;
+        }
+    }
+
+    // Mesmo que o recurso esteja livre, não o adquirimos se houver pedido de abort.
+    if (supervisorShouldAbort(executorId)) {
+        supervisorClearWait(executorId);
+        pthread_mutex_unlock(lock);
+        return RECURSO_ABORTADO;
     }
 
     *donoRecurso = executorId;
