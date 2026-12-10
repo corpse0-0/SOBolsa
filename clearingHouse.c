@@ -127,14 +127,16 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
 
     if(seller->carteira[acaoId] < qnt){
 
-        //desfaz a reserva antes dos unlocks pq a reserva é zona critica
-        buyer->saldoLivre+= valor;
-        buyer->saldoReservado-= valor;
-
         pthread_mutex_unlock(&maisBaixo->lockSaldo);
         pthread_mutex_unlock(&maisBaixo->lockCarteira);
         pthread_mutex_unlock(&maisAlto->lockSaldo);
         pthread_mutex_unlock(&maisAlto->lockCarteira);
+
+        if (dinheiroReservado) {
+            devolverReserva(buyer, valor);
+            dinheiroReservado = 0;
+        }
+
         writeLog("Transação cancelada por insuficiencia de ações por parte do vendedor.");
         return 1;
     }
