@@ -12,6 +12,6 @@ Relatorio: int pq assim podemos adicionar razoes de falha se virmos necessidade 
 int completeTransfer(int traderId, int buyerId, int sellerId, int acaoId, int qnt, long valor);
 
 /*Esta função permite á supervisor acordar um trader que esteja à espera do saldo*/
-void clearingHouseWakeTrader(int traderId);
+void clearingHouseAbortWakeup(int traderId);
 
 #endif
