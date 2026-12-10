@@ -55,13 +55,27 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     pthread_mutex_lock(&buyer->lockSaldo);
     // while e não if: ao acordar, outra thread pode ter gasto o dinheiro antes de nós
     while(buyer->saldoLivre < valor){
-
+        
+        //Verifica se a supervisor pediu que abortasse a transação
+        if (supervisorShouldAbort(buyerId)){
+                pthread_mutex_unlock(&buyer->lockSaldo);
+                writeLog("Transacao interrompida por pedido de abort.");
+                return 1;
+        }
 
         if(pthread_cond_timedwait(&buyer->condSaldo, &buyer->lockSaldo, &prazo) == ETIMEDOUT){
             pthread_mutex_unlock(&buyer->lockSaldo);
             writeLog("Transação cancelada por insuficiencia de saldo por parte do comprador.");
             return 1;
         }
+
+        //Trata de outros erros
+        if (resultado != 0 && resultado != ETIMEDOUT) {
+            pthread_mutex_unlock(&buyer->lockSaldo);
+            writeLog("Erro durante a espera pelo saldo.");
+            return 1;
+        }
+
     }
     //guarda o saldo que é para nao estar incluido em outras trades
     buyer->saldoLivre-= valor;
