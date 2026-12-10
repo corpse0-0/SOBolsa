@@ -47,10 +47,6 @@ int completeTransfer(int buyerId, int sellerId, int acaoId, int qnt, long valor)
     clock_gettime(CLOCK_REALTIME, &prazo);
     prazo.tv_sec += ESPERA_SALDO;
     
-    if(buyerId == sellerId){
-        writeLog("A trade deve ser feita entre contas diferentes.");
-        return 1;
-    }
     //garante e reserva o dinheiro antes de tudo o resto, porque o dinheiro é o unico recurso pelo qual pode ter que esperar.
     Conta *buyer=&mercado.contas[buyerId];
     Conta *seller=&mercado.contas[sellerId]; 
