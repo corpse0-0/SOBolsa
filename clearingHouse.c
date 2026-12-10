@@ -2,6 +2,7 @@
 #include "types.h"
 #include "mercado.h"
 #include "logger.h"
+#include "supervisor.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <time.h>
