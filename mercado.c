@@ -22,6 +22,12 @@ void createMercado(void){
         pthread_mutex_init(&c->lockCarteira, NULL);
         pthread_mutex_init(&c->lockSaldo, NULL);
         pthread_cond_init(&c->condSaldo, NULL);
+        /* Inicializa os recursos abortáveis como livres */
+        c->donoSaldo = -1;
+        c->donoCarteira = -1;
+        /* Inicializa as condições de espera dos recursos */
+        pthread_cond_init(&c->condDonoSaldo, NULL);
+        pthread_cond_init(&c->condDonoCarteira, NULL);
     }
 
     for(int i = 0; i < NUM_ACOES; i++){
