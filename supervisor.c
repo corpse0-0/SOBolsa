@@ -359,10 +359,8 @@ for (int i = 0; i < NUM_TRADERS; i++) {
     }
 }
 
-/* Inicializa as estruturas da pesquisa. */
-DFSInfo info;
+
 int existeDeadlock = 0;
-int vitima = -1;
 
 /*Só procura novos deadlocks e escolhe uma vítima quando não existe nenhum pedido de abort pendente.*/
 if (!abortPendente) {
