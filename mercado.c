@@ -17,7 +17,6 @@ void createMercado(void){
         c->saldoReservado = 0;
         for(int j = 0; j < NUM_ACOES; j++){
             c->carteira[j]= (rand() % 10) + 1;
-            c->carteiraReservada[j] = 0;
         }
         pthread_mutex_init(&c->lockCarteira, NULL);
         pthread_mutex_init(&c->lockSaldo, NULL);
@@ -28,14 +27,6 @@ void createMercado(void){
         /* Inicializa as condições de espera dos recursos */
         pthread_cond_init(&c->condDonoSaldo, NULL);
         pthread_cond_init(&c->condDonoCarteira, NULL);
-    }
-
-    for(int i = 0; i < NUM_ACOES; i++){
-        Acao *a = &mercado.acao[i];
-        a->id = i;
-        a->compras.n=0;
-        a->vendas.n=0;
-        pthread_mutex_init(&a->lock, NULL);
     }
 }
 
@@ -48,10 +39,6 @@ void destroyMercado(void){
         //Destrui as condições dos recursos abortáveis 
         pthread_cond_destroy(&c->condDonoSaldo);
         pthread_cond_destroy(&c->condDonoCarteira);
-    }
-    for(int i = 0; i < NUM_ACOES; i++){
-        Acao *a = &mercado.acao[i];
-        pthread_mutex_destroy(&a->lock);
     }
 }
 
@@ -66,7 +53,7 @@ void calculadoraMercado(void){
         dinheiroTotal += c->saldoLivre+c->saldoReservado;
         //passa pelas acoes da conta uma a uma e soma a quantidade de acoes j ao seu numero no total acoes
         for(int j = 0; j < NUM_ACOES; j++){
-            totalAcoes[j] += c->carteira[j]+c->carteiraReservada[j];
+            totalAcoes[j] += c->carteira[j];
         }
     }
 
