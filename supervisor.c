@@ -357,8 +357,6 @@ for (int i = 0; i < NUM_TRADERS; i++) {
 }
 
 
-int existeDeadlock = 0;
-
 /*Só procura novos deadlocks e escolhe uma vítima quando não existe nenhum pedido de abort pendente.*/
 if (!abortPendente) {
     existeDeadlock = encontrarDeadlock(&info);
