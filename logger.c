@@ -64,12 +64,20 @@ void writeLog(const char *mensagem){
 
 
 /*Fecha o ficheiro e destroi o mutex.*/
-void closeLogger(void){
-    if(logger == NULL){
-        fprintf(stderr,"O logger nao existe/ nao foi criado\n");
+/* Fecha o ficheiro e destroi o mutex. */
+void closeLogger(void) {
+    if (logger == NULL) {
+        fprintf(stderr, "O logger nao existe/ nao foi criado\n");
         exit(EXIT_FAILURE);
     }
+
+    /* Impede que outra thread escreva enquanto fechamos o ficheiro. */
+    pthread_mutex_lock(&mutexLog);
+
     fclose(logger);
+    logger = NULL;
+    pthread_mutex_unlock(&mutexLog);
+
+    /* O mutex só é destruído depois de deixar de ser utilizado. */
     pthread_mutex_destroy(&mutexLog);
-    logger = NULL; 
 }
