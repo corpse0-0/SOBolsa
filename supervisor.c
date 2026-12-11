@@ -341,13 +341,10 @@ O prazo termina e a supervisora acorda automaticamente*/
 
 /*Cria uma estrutura para guardar todos os dados da pesquisa de deadlocks*/
         DFSInfo info;
-/*Chama a função encontrarDeadlock que percorre o grafo e procura ciclos
-Recebe 1 se foi encontrado um ciclo e 0 se não foi encontrado*/
-        int existeDeadlock = encontrarDeadlock(&info);
 
-/*Se existir um deadlock chama a função escolherVitima para que ela possa escolher o trader que deverá abortar*/
-        int vitima = -1;
-
+/* Inicializa as variáveis de controlo. */
+int existeDeadlock = 0;
+int vitima = -1;
 
 /* Verifica se já existe algum pedido de abort pendente. */
 int abortPendente = 0;
