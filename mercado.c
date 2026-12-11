@@ -4,12 +4,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
+//Declara a vriável global mercado do tipo Mercado
 Mercado mercado;
 
 void createMercado(void){
+    //Inicializa o gerador de números aleatórios, isto faz com que os valores aleatórios sejam diferentes entre execuções do programa
     srand(time(NULL));
+    //O ciclo percorre todas as contas existentes no mercado
     for(int i = 0; i < NUM_TRADERS; i++){
+        /*Cria um ponteiro para a conta que está a ser inicializada
+        mercado.contas[i] representa a conta com o índice i
+        & permite obter o endereço dessa conta
+        Conta *c declara um ponteiro para a estrutura do tipo Conta*/
         Conta *c = &mercado.contas[i];
         c->id = i;
         c->id_corretora = (rand() % NUM_CORRETORA);
