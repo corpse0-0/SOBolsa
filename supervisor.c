@@ -348,17 +348,37 @@ Recebe 1 se foi encontrado um ciclo e 0 se não foi encontrado*/
 /*Se existir um deadlock chama a função escolherVitima para que ela possa escolher o trader que deverá abortar*/
         int vitima = -1;
 
-        if (existeDeadlock) {
-            vitima = escolherVitima(&info);
 
-/*Se for encontrada uma vitima*/
-            if (vitima != -1) {
-/*Marca o pedido de abort*/
-                abortRequested[vitima] = 1;
-/*Aumenta o contador de aborts dessa vitima*/
-                numeroAborts[vitima]++;
-            }
+/* Verifica se já existe algum pedido de abort pendente. */
+int abortPendente = 0;
+
+for (int i = 0; i < NUM_TRADERS; i++) {
+    if (abortRequested[i]) {
+        abortPendente = 1;
+        break;
+    }
+}
+
+/* Inicializa as estruturas da pesquisa. */
+DFSInfo info;
+int existeDeadlock = 0;
+int vitima = -1;
+
+/*Só procura novos deadlocks e escolhe uma vítima quando não existe nenhum pedido de abort pendente.*/
+if (!abortPendente) {
+    existeDeadlock = encontrarDeadlock(&info);
+
+    if (existeDeadlock) {
+        vitima = escolherVitima(&info);
+
+        if (vitima != -1) {
+            /* Marca o pedido de abort. */
+            abortRequested[vitima] = 1;
+            /* Atualiza o número de aborts dessa vítima. */
+            numeroAborts[vitima]++;
         }
+    }
+}
 
 /*Guarda o callback que está registado, o que faz com que possa ser obtido o ponteiro de forma protegida antes de libertar o mutex*/
         void (*callback)(int) = abortCallback;
