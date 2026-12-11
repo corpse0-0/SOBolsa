@@ -7,8 +7,9 @@
 #include "types.h"
 #include "logger.h"
 
-#define INTERVALO_SUPERVISAO 1
 /*Intervalo de tempo entre as supervisões em segundos*/
+#define INTERVALO_SUPERVISAO 1 
+
 
 /*
 Esta é a matriz de adjacências, utilizada para representar as dependências entre traders 
@@ -40,10 +41,11 @@ static void (*abortCallback)(int) = NULL;
 /*Função que prepara a supervisor antes de ela começar a trabalhar*/
 void supervisorInit(void) {
 
-    pthread_mutex_init(&mutexSupervisor, NULL);
 /*Cria e inicializa o mutex que irá proteger as estruturas da supervisor*/
-    pthread_cond_init(&condSupervisor, NULL);
+    pthread_mutex_init(&mutexSupervisor, NULL);
 /*Inicializa a variável que permite acordar a supervisor*/
+    pthread_cond_init(&condSupervisor, NULL);
+
 
 /*Variáveis de controlo*/
     terminarSupervisor = 0;
