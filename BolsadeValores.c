@@ -1,6 +1,7 @@
 /*Trabalho realizado por
 Beatriz Lopes 132384
-Matilode Moreira 132357 */
+Matilde Moreira 132357 */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
@@ -12,22 +13,29 @@ Matilode Moreira 132357 */
 #include "supervisor.h"
 
 int main(void) {
-/* Cria e inicializar o logger. */
+
+/* Cria e inicializa o logger. */
     createLogger("testelog.txt");
+
 /* Inicializa o mercado e as contas. */
     createMercado();
+
 /* Inicializa a supervisora. */
     supervisorInit();
+
 /* Regista a função que acorda um trader quando recebe um pedido de abort. */
     supervisorSetAbortCallback(clearingHouseAbortWakeup);
+
 /* Cria a thread supervisora. */
     pthread_t supervisorThread;
 
     if (pthread_create(&supervisorThread, NULL, supervisor, NULL) != 0) {
         fprintf(stderr, "Erro ao criar a thread supervisora.\n");
+
         supervisorDestroy();
         destroyMercado();
         closeLogger();
+
         return EXIT_FAILURE;
     }
 
@@ -37,18 +45,24 @@ int main(void) {
 /* Cria as threads dos traders. */
     pthread_t threads[NUM_TRADERS];
     int ids[NUM_TRADERS];
+    int threadsCriadas = 0;
+    int erroCriacao = 0;
 
     for (int i = 0; i < NUM_TRADERS; i++) {
+
         ids[i] = i;
 
         if (pthread_create(&threads[i], NULL, trade, &ids[i]) != 0) {
             fprintf(stderr, "Erro ao criar a thread do trader %d.\n", i);
-            return EXIT_FAILURE;
+            erroCriacao = 1;
+            break;
         }
+
+        threadsCriadas++;
     }
 
-/* Espera que todos os traders terminem. */
-    for (int i = 0; i < NUM_TRADERS; i++) {
+/* Espera que todos os traders criados terminem. */
+    for (int i = 0; i < threadsCriadas; i++) {
         pthread_join(threads[i], NULL);
     }
 
@@ -63,6 +77,10 @@ int main(void) {
     supervisorDestroy();
     destroyMercado();
     closeLogger();
+
+    if (erroCriacao) {
+        return EXIT_FAILURE;
+    }
 
     return EXIT_SUCCESS;
 }
