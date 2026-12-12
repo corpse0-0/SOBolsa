@@ -23,7 +23,7 @@ CONF_DEADLOCK = -DNUM_TRADERS=2 -DMIN_OPERACOES=2000 -DMAX_OPERACOES=5000
 CONF_PEQUENA  = -DNUM_TRADERS=4 -DMIN_OPERACOES=5 -DMAX_OPERACOES=10
  
 # Numero de corridas do teste de deadlock
-CORRIDAS = 5
+CORRIDAS = 30
  
 .PHONY: all help run teste-normal teste-carga teste-deadlock testes valgrind helgrind clean
  
