@@ -42,8 +42,7 @@ void destroyMercado(void){
     }
 }
 
-
-//depois mudar isto para dar return nos totais para comparar com os valores iniciais e ser capaz de dizer se desapareceu alguma coisa quando estivermos a testar
+//chamar uma vez no fim e outra no inicio para comparar valores.
 void calculadoraMercado(void){
     long dinheiroTotal = 0;
     int totalAcoes[NUM_ACOES] = {0};

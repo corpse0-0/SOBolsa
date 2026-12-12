@@ -4,7 +4,7 @@
 
 extern Mercado mercado;
 
-/*Inicializa o mercado, contas, acoes, mutexes etc antes de criar threads.*/
+/*Inicializa o mercado, contas, mutexes etc antes de criar threads.*/
 void createMercado(void);
 
 /*Destroi os mutexes. !!Chamar depois dos joins*/
