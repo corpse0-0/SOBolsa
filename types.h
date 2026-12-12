@@ -6,7 +6,7 @@
 #include <pthread.h>
 
 #ifndef NUM_TRADERS
-#define NUM_TRADERS 4 //numero de traders
+#define NUM_TRADERS 10 //numero de traders
 #endif
 
 #ifndef NUM_ACOES
