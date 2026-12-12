@@ -14,19 +14,19 @@ Matilde Moreira 132357 */
 
 int main(void) {
 
-/* Cria e inicializa o logger. */
+//Cria e inicializa o logger
     createLogger("testelog.txt");
 
-/* Inicializa o mercado e as contas. */
+//Inicializa o mercado e as contas
     createMercado();
 
-/* Inicializa a supervisora. */
+//Inicializa a supervisora
     supervisorInit();
 
-/* Regista a função que acorda um trader quando recebe um pedido de abort. */
+//Regista a função que acorda um trader quando recebe um pedido de abort.
     supervisorSetAbortCallback(clearingHouseAbortWakeup);
 
-/* Cria a thread supervisora. */
+//Cria a thread supervisora.
     pthread_t supervisorThread;
 
     if (pthread_create(&supervisorThread, NULL, supervisor, NULL) != 0) {
@@ -39,10 +39,10 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-/* Mostra o estado inicial do mercado. */
+//Mostra o estado inicial do mercado.
     calculadoraMercado();
 
-/* Cria as threads dos traders. */
+//Cria as threads dos traders.
     pthread_t threads[NUM_TRADERS];
     int ids[NUM_TRADERS];
     int threadsCriadas = 0;
@@ -61,19 +61,19 @@ int main(void) {
         threadsCriadas++;
     }
 
-/* Espera que todos os traders criados terminem. */
+//Espera que todos os traders criados terminem.
     for (int i = 0; i < threadsCriadas; i++) {
         pthread_join(threads[i], NULL);
     }
 
-/* Para a supervisora depois de todos os traders terminarem. */
+//Para a supervisora depois de todos os traders terminarem.
     supervisorStop();
     pthread_join(supervisorThread, NULL);
 
-/* Mostra o estado final do mercado. */
+//Mostra o estado final do mercado.
     calculadoraMercado();
 
-/* Destrói os recursos utilizados. */
+//Destrói os recursos utilizados
     supervisorDestroy();
     destroyMercado();
     closeLogger();
