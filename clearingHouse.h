@@ -16,11 +16,6 @@
  * 1 - falha na transferência.
  * 2 - transação abortada ou timeout.
  */
-/*Faz a transferencia de recursos entre contas quando á sucesso.
-Escreve no Log o seu resultado.
-O valor é total da transacao em centimos.
-A thread pode ficar á espera que o saldo do comprador seja sufeciente.
-0 para sucesso, 1 para falhanço.*/
 int completeTransfer(int traderId, int buyerId, int sellerId, int acaoId, int qnt, long valor);
 
 /*Esta função permite á supervisor acordar um trader que esteja à espera do saldo*/
