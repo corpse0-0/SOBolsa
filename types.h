@@ -5,10 +5,17 @@
 
 #include <pthread.h>
 
-
+#ifndef NUM_TRADERS
 #define NUM_TRADERS 4 //numero de traders
+#endif
+
+#ifndef NUM_ACOES
 #define NUM_ACOES 4 //nuemero de acoes no mercado
+#endif
+
+#ifndef NUM_CORRETORA
 #define NUM_CORRETORA 3 //numero de corretoras no mercado
+#endif
 
 //dinheiro guardado em centimos inteiros. Para nao desaparecer cash
 
